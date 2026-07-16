@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Личный мир Сымбат — будущего арт-терапевта, создателя историй и исследователя человеческих душ." />
+  <title>Сымбат — мой маленький мир</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root { --ink:#20213d; --paper:#fbf8ff; --lavender:#dcd2f3; --peach:#ffcfb9; --indigo:#34336d; --muted:#69677e; }
+    .dark { --ink:#eeebff; --paper:#17172a; --lavender:#34345a; --peach:#885f65; --indigo:#b8b1ef; --muted:#bbb8cd; }
+    body { font-family: Manrope, sans-serif; background:var(--paper); color:var(--ink); transition:background .35s,color .35s; overflow-x:hidden; }
+    .serif { font-family:'Playfair Display',serif; }
+    .paper-grid { background-image: linear-gradient(rgba(91,82,145,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(91,82,145,.06) 1px,transparent 1px); background-size:28px 28px; }
+    .dark .paper-grid { background-image:linear-gradient(rgba(210,203,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(210,203,255,.055) 1px,transparent 1px); }
+    .orb { position:absolute; border-radius:999px; filter:blur(1px); opacity:.7; animation: float 8s ease-in-out infinite; }
+    .origami { clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
+    .note { background:color-mix(in srgb,var(--paper) 88%,var(--lavender)); border:1px solid color-mix(in srgb,var(--lavender) 62%,transparent); box-shadow:0 17px 45px rgba(42,37,80,.08); }
+    .dark .note { box-shadow:0 17px 45px rgba(0,0,0,.2); }
+    .tape { position:absolute; width:72px;height:22px; background:rgba(255,207,185,.65); transform:rotate(-4deg); top:-10px;left:34px; }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.show { opacity:1; transform:none; }
+    .tab-panel { display:none; animation:appear .35s ease; }
+    .tab-panel.active { display:block; }
+    .tab-btn.active { background:var(--indigo); color:white; box-shadow:0 9px 20px rgba(52,51,109,.2); }
+    .theme-icon-sun { display:none; } .dark .theme-icon-sun{display:inline-block}.dark .theme-icon-moon{display:none}
+    @keyframes float { 50% { transform:translateY(-15px) rotate(5deg); } }
+    @keyframes appear { from { opacity:0; transform:translateY(8px) } to { opacity:1;transform:none } }
+  </style>
+</head>
+<body class="paper-grid selection:bg-[#ffcfb9]">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-[#dcd2f3]/60 bg-[var(--paper)]/85 backdrop-blur-lg">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4" aria-label="Главная навигация">
+      <a href="#hero" class="serif text-2xl font-bold tracking-tight">Сымбат<span class="text-[#b46c70]">.</span></a>
+      <div class="hidden items-center gap-5 text-sm font-semibold lg:flex">
+        <a class="hover:text-[#786daf]" href="#about">Обо мне</a><a class="hover:text-[#786daf]" href="#worlds">Мои миры</a><a class="hover:text-[#786daf]" href="#interests">Интересы</a><a class="hover:text-[#786daf]" href="#dreams">Мечты</a><a class="hover:text-[#786daf]" href="#contacts">Контакты</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="grid h-10 w-10 place-items-center rounded-full border border-[#dcd2f3] transition hover:-translate-y-0.5 hover:bg-[#dcd2f3]/40" aria-label="Переключить тему"><i class="theme-icon-moon fa-solid fa-moon"></i><i class="theme-icon-sun fa-solid fa-sun"></i></button>
+        <button id="menuToggle" class="grid h-10 w-10 place-items-center rounded-full border border-[#dcd2f3] lg:hidden" aria-label="Открыть меню"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </nav>
+    <div id="mobileMenu" class="hidden border-t border-[#dcd2f3]/60 px-5 py-4 lg:hidden"><div class="flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold"><a href="#about">Обо мне</a><a href="#worlds">Мои миры</a><a href="#interests">Интересы</a><a href="#dreams">Мечты</a><a href="#contacts">Контакты</a></div></div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="relative isolate overflow-hidden">
+      <div class="orb h-72 w-72 bg-[#dcd2f3] -left-24 top-16"></div><div class="orb h-48 w-48 bg-[#ffcfb9] right-0 top-20" style="animation-delay:-3s"></div>
+      <div class="mx-auto grid min-h-[680px] max-w-6xl items-center gap-14 px-5 py-20 md:grid-cols-[1.2fr_.8fr]">
+        <div class="reveal relative z-10">
+          <p class="mb-5 flex items-center gap-3 text-sm font-bold uppercase tracking-[.2em] text-[#786daf]"><span class="h-px w-10 bg-current"></span>нетипичный infp</p>
+          <h1 class="serif text-5xl font-bold leading-[1.05] md:text-7xl">Привет, я <em class="text-[#786daf]">Сымбат</em></h1>
+          <p class="mt-7 max-w-xl text-lg font-semibold leading-relaxed">Будущий арт-терапевт, создатель миров и исследователь человеческих душ.</p>
+          <p class="mt-4 max-w-xl leading-relaxed text-[var(--muted)]">Мне 17, и после 11 класса я начинаю новую главу: поступаю в Университет им. Х. Досмухамедова в Атырау на педагогику и психологию.</p>
+          <a href="#worlds" class="group mt-9 inline-flex items-center gap-3 rounded-full bg-[#34336d] px-6 py-4 font-bold text-white transition hover:-translate-y-1 hover:bg-[#4a488b] hover:shadow-xl">Исследовать мой мир <i class="fa-solid fa-arrow-down transition group-hover:translate-y-1"></i></a>
+        </div>
+        <div class="reveal relative mx-auto w-full max-w-sm" style="transition-delay:.15s">
+          <div class="note relative rotate-2 rounded-[2.5rem] p-7 md:p-9"><span class="tape"></span><div class="absolute right-7 top-7 text-4xl text-[#b46c70]"><i class="fa-solid fa-sparkles"></i></div><p class="serif text-3xl font-bold">Внутри меня<br><em>живут миры.</em></p><div class="mt-9 rounded-[1.8rem] bg-[#34336d] p-5 text-[#f6f1ff]"><div class="flex items-center justify-between text-xs uppercase tracking-widest text-[#dcd2f3]"><span>записка №17</span><i class="fa-solid fa-paper-plane"></i></div><p class="mt-4 text-sm leading-relaxed">Творчество — это тихий способ сказать миру: «я чувствую».</p></div><div class="absolute -bottom-7 -left-8 grid h-20 w-20 place-items-center rounded-full bg-[#ffcfb9] text-2xl shadow-lg">✦</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video diary: replace the source URL with Symbat's own video file when it is ready. -->
+    <section id="video" class="mx-auto max-w-6xl px-5 py-8 md:py-14">
+      <div class="note reveal grid overflow-hidden rounded-[2rem] md:grid-cols-[.78fr_1.22fr]">
+        <div class="p-8 md:p-10">
+          <p class="text-sm font-bold uppercase tracking-[.18em] text-[#b46c70]">видеодневник</p>
+          <h2 class="serif mt-4 text-3xl font-bold md:text-4xl">Немного меня<br>в движении.</h2>
+          <p class="mt-5 text-sm leading-relaxed text-[var(--muted)]">Здесь может появиться знакомство, творческий процесс или маленькая история из моего мира.</p>
+          <p class="mt-7 text-xs font-semibold text-[#786daf]"><i class="fa-solid fa-circle-play mr-2"></i>место для будущего видео</p>
+        </div>
+        <div class="relative min-h-72 bg-[#34336d] p-4 md:min-h-80">
+          <video class="h-full min-h-64 w-full rounded-[1.4rem] object-cover" controls preload="metadata" aria-label="Видеодневник Сымбат">
+            <!-- Замените src на путь к своему видео, например: media/symbat-intro.mp4 -->
+            <source src="" type="video/mp4" />
+            Ваш браузер не поддерживает видео.
+          </video>
+          <div class="pointer-events-none absolute inset-4 grid place-items-center rounded-[1.4rem] bg-[#20213d]/45 text-center text-white">
+            <span class="grid h-16 w-16 place-items-center rounded-full border border-white/60 bg-white/15 text-xl backdrop-blur-sm"><i class="fa-solid fa-play"></i></span>
+            <p class="absolute bottom-6 text-sm font-bold">Твоё видео появится здесь</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="mx-auto max-w-6xl px-5 py-24">
+      <div class="reveal"><p class="text-sm font-bold uppercase tracking-[.18em] text-[#b46c70]">01 · обо мне</p><h2 class="serif mt-3 text-4xl font-bold md:text-5xl">Мечтательница с картой<br>и компасом внутри.</h2></div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="note reveal rounded-3xl p-6 transition duration-300 hover:-translate-y-2"><i class="fa-solid fa-cake-candles text-2xl text-[#b46c70]"></i><p class="mt-8 text-sm text-[var(--muted)]">Возраст</p><h3 class="mt-1 text-xl font-extrabold">17 лет</h3><p class="mt-2 text-sm text-[var(--muted)]">Только что оставила позади 11 класс.</p></article>
+        <article class="note reveal rounded-3xl p-6 transition duration-300 hover:-translate-y-2" style="transition-delay:.08s"><i class="fa-solid fa-wand-magic-sparkles text-2xl text-[#786daf]"></i><p class="mt-8 text-sm text-[var(--muted)]">Типаж</p><h3 class="mt-1 text-xl font-extrabold">Нетипичный INFP</h3><p class="mt-2 text-sm text-[var(--muted)]">Нежность, фантазия и немного аналитики.</p></article>
+        <article class="note reveal rounded-3xl p-6 transition duration-300 hover:-translate-y-2" style="transition-delay:.16s"><i class="fa-solid fa-earth-americas text-2xl text-[#5b866c]"></i><p class="mt-8 text-sm text-[var(--muted)]">Направление</p><h3 class="mt-1 text-xl font-extrabold">Био + Гео</h3><p class="mt-2 text-sm text-[var(--muted)]">На пересечении живого, мира и человека.</p></article>
+        <article class="note reveal rounded-3xl p-6 transition duration-300 hover:-translate-y-2" style="transition-delay:.24s"><i class="fa-solid fa-palette text-2xl text-[#b46c70]"></i><p class="mt-8 text-sm text-[var(--muted)]">Моя цель</p><h3 class="mt-1 text-xl font-extrabold">Арт-терапевт</h3><p class="mt-2 text-sm text-[var(--muted)]">Помогать душе говорить через творчество.</p></article>
+      </div>
+    </section>
+
+    <!-- Creative hub -->
+    <section id="worlds" class="border-y border-[#dcd2f3]/60 bg-[#dcd2f3]/20 py-24">
+      <div class="mx-auto max-w-6xl px-5"><div class="reveal"><p class="text-sm font-bold uppercase tracking-[.18em] text-[#786daf]">02 · моя творческая лаборатория</p><h2 class="serif mt-3 text-4xl font-bold md:text-5xl">Здесь идеи обретают форму.</h2></div>
+        <div class="reveal mt-10 flex flex-wrap gap-2" role="tablist"><button class="tab-btn active rounded-full px-5 py-3 text-sm font-bold transition" data-tab="characters">Создание персонажей</button><button class="tab-btn rounded-full border border-[#dcd2f3] px-5 py-3 text-sm font-bold transition hover:bg-[#dcd2f3]/50" data-tab="art">Искусство своими руками</button><button class="tab-btn rounded-full border border-[#dcd2f3] px-5 py-3 text-sm font-bold transition hover:bg-[#dcd2f3]/50" data-tab="tech">IT и психология</button></div>
+        <div class="mt-6">
+          <div id="characters" class="tab-panel active"><div class="grid items-center gap-8 rounded-[2rem] bg-[var(--paper)] p-6 shadow-sm md:grid-cols-2 md:p-10"><div><span class="rounded-full bg-[#ffcfb9]/70 px-3 py-1 text-xs font-bold">мой любимый мир</span><h3 class="serif mt-5 text-3xl font-bold">Неидеальные герои — самые живые.</h3><p class="mt-4 leading-relaxed text-[var(--muted)]">Я придумываю ОС с необычными способностями, которые иногда становятся их проклятием. У каждого — тайная история, уязвимость, страх и право сомневаться.</p><p class="mt-5 border-l-2 border-[#b46c70] pl-4 text-sm italic">Именно слабости помогают увидеть в персонаже человека.</p></div><div class="relative mx-auto w-full max-w-sm rounded-[2rem] bg-[#34336d] p-6 text-white shadow-2xl"><div class="flex justify-between text-xs font-bold uppercase tracking-widest text-[#dcd2f3]"><span>character file</span><span>01 / ∞</span></div><div class="mt-6 flex items-center gap-5"><div class="origami grid h-24 w-24 place-items-center bg-[#ffcfb9] text-3xl text-[#34336d]"><i class="fa-solid fa-eye"></i></div><div><p class="serif text-2xl">Аруна</p><p class="mt-1 text-xs text-[#dcd2f3]">видит чужие воспоминания</p></div></div><div class="mt-7 space-y-3 text-sm"><p><span class="text-[#ffcfb9]">способность:</span> касаться времени</p><p><span class="text-[#ffcfb9]">страх:</span> забыть себя</p><p><span class="text-[#ffcfb9]">вопрос:</span> что важнее — правда или покой?</p></div></div></div></div>
+          <div id="art" class="tab-panel"><div class="grid gap-8 rounded-[2rem] bg-[var(--paper)] p-8 md:grid-cols-2 md:p-10"><div><h3 class="serif text-3xl font-bold">Рисую, складываю, чувствую.</h3><p class="mt-5 leading-relaxed text-[var(--muted)]">Линии на бумаге и точные сгибы оригами помогают остановиться, заметить детали и собрать мысли во что-то настоящее.</p><div class="mt-8 flex gap-3"><span class="rounded-full bg-[#dcd2f3]/70 px-4 py-2 text-sm font-bold">рисование</span><span class="rounded-full bg-[#ffcfb9]/70 px-4 py-2 text-sm font-bold">оригами</span></div></div><div class="grid min-h-56 place-items-center rounded-[1.7rem] bg-gradient-to-br from-[#ffcfb9] via-[#f7e7df] to-[#dcd2f3]"><div class="origami grid h-36 w-36 place-items-center bg-[#34336d] text-5xl text-[#ffcfb9] shadow-xl"><i class="fa-solid fa-dove"></i></div></div></div></div>
+          <div id="tech" class="tab-panel"><div class="grid gap-8 rounded-[2rem] bg-[var(--paper)] p-8 md:grid-cols-2 md:p-10"><div><h3 class="serif text-3xl font-bold">Код, который понимает человека.</h3><p class="mt-5 leading-relaxed text-[var(--muted)]">Меня вдохновляет место встречи IT и психологии: цифровые инструменты, которые помогают лучше слышать себя, учиться и бережно поддерживать друг друга.</p></div><div class="rounded-[1.7rem] bg-[#20213d] p-6 font-mono text-sm text-[#dcd2f3]"><p class="text-[#ffcfb9]">// формула интереса</p><p class="mt-4">const empathy = <span class="text-[#ffcfb9]">human</span>.listen();</p><p class="mt-2">const creativity = empathy + <span class="text-[#ffcfb9]">imagination</span>;</p><p class="mt-2 text-[#bcb5ff]">return a kinder world;</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interests -->
+    <section id="interests" class="mx-auto max-w-6xl px-5 py-24"><div class="reveal flex flex-wrap items-end justify-between gap-5"><div><p class="text-sm font-bold uppercase tracking-[.18em] text-[#b46c70]">03 · вдохновение</p><h2 class="serif mt-3 text-4xl font-bold md:text-5xl">Что я люблю.</h2></div><p class="max-w-sm text-sm leading-relaxed text-[var(--muted)]">Истории, ритмы и темы, которые не отпускают после последней сцены.</p></div><div class="mt-12 grid gap-5 md:grid-cols-3"><article class="note reveal group rounded-3xl p-7 transition hover:-translate-y-2"><i class="fa-solid fa-clapperboard text-3xl text-[#786daf]"></i><h3 class="mt-8 text-xl font-extrabold">Аниме & сериалы</h3><p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Глубокие сюжеты, красивая рисовка и американские истории с неожиданными поворотами.</p><span class="mt-5 inline-block text-sm font-bold group-hover:text-[#786daf]">смотреть дальше →</span></article><article class="note reveal group rounded-3xl p-7 transition hover:-translate-y-2" style="transition-delay:.1s"><i class="fa-solid fa-landmark text-3xl text-[#b46c70]"></i><h3 class="mt-8 text-xl font-extrabold">Политика</h3><p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Люблю наблюдать за тем, как идеи, люди и решения меняют мир вокруг нас.</p><span class="mt-5 inline-block text-sm font-bold group-hover:text-[#b46c70]">думать глубже →</span></article><article class="note reveal group rounded-3xl p-7 transition hover:-translate-y-2" style="transition-delay:.2s"><i class="fa-solid fa-headphones text-3xl text-[#5b866c]"></i><h3 class="mt-8 text-xl font-extrabold">Музыка</h3><p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">Саундтрек для визуализации новых сюжетов и тихих моментов наедине с собой.</p><div class="mt-5 flex items-center gap-3 text-sm font-bold"><i class="fa-solid fa-play grid h-8 w-8 place-items-center rounded-full bg-[#5b866c] text-xs text-white"></i>плейлист в процессе</div></article></div></section>
+
+    <!-- Dreams -->
+    <section id="dreams" class="relative overflow-hidden bg-[#34336d] py-24 text-[#fbf8ff]"><div class="absolute -right-20 top-8 h-64 w-64 rounded-full border border-[#dcd2f3]/30"></div><div class="mx-auto max-w-6xl px-5"><div class="reveal"><p class="text-sm font-bold uppercase tracking-[.18em] text-[#ffcfb9]">04 · мечты станут планами</p><h2 class="serif mt-3 text-4xl font-bold md:text-5xl">Маршрут ещё рисуется.</h2></div><div class="reveal mt-12 grid gap-5 md:grid-cols-3"><article class="rounded-3xl border border-[#dcd2f3]/30 bg-white/5 p-7 backdrop-blur-sm"><span class="text-4xl text-[#ffcfb9]">01</span><h3 class="mt-8 text-xl font-extrabold">Найти своё место</h3><p class="mt-3 text-sm leading-relaxed text-[#dcd2f3]">Заниматься тем, от чего искренне загораются глаза.</p></article><article class="rounded-3xl border border-[#dcd2f3]/30 bg-white/5 p-7 backdrop-blur-sm"><span class="text-4xl text-[#ffcfb9]">02</span><h3 class="mt-8 text-xl font-extrabold">Встретить «своих»</h3><p class="mt-3 text-sm leading-relaxed text-[#dcd2f3]">Обрести верных единомышленников и близких друзей.</p></article><article class="rounded-3xl border border-[#dcd2f3]/30 bg-white/5 p-7 backdrop-blur-sm"><span class="text-4xl text-[#ffcfb9]">03</span><h3 class="mt-8 text-xl font-extrabold">Япония и весь мир</h3><p class="mt-3 text-sm leading-relaxed text-[#dcd2f3]">Увидеть, как традиции оригами встречаются с будущим технологий.</p></article></div></div></section>
+  </main>
+
+  <!-- Contacts -->
+  <footer id="contacts" class="mx-auto max-w-6xl px-5 py-24"><div class="note reveal relative overflow-hidden rounded-[2rem] p-8 md:p-12"><div class="origami absolute -right-12 -top-12 h-44 w-44 bg-[#ffcfb9]/65"></div><div class="relative max-w-2xl"><p class="text-sm font-bold uppercase tracking-[.18em] text-[#b46c70]">05 · контакты</p><h2 class="serif mt-4 text-4xl font-bold md:text-5xl">Ищу единомышленников<br>и друзей.</h2><p class="mt-5 text-lg text-[var(--muted)]">Давай общаться, делиться историями и создавать что-то настоящее.</p><div class="mt-8 flex flex-wrap gap-3"><a href="mailto:hello@symbat.world" class="rounded-full bg-[#34336d] px-6 py-3 font-bold text-white transition hover:-translate-y-1">Написать письмо <i class="ml-2 fa-solid fa-arrow-up-right-from-square"></i></a><a href="#hero" class="rounded-full border border-[#dcd2f3] px-6 py-3 font-bold transition hover:bg-[#dcd2f3]/40"><i class="fa-brands fa-telegram mr-2 text-[#786daf]"></i>скоро в соцсетях</a></div></div></div><p class="mt-8 text-center text-xs text-[var(--muted)]">Сделано с теплом, воображением и каплей цифровой магии ✦</p></footer>
+
+  <script>
+    // Theme is kept between visits when the browser allows it.
+    const root = document.documentElement;
+    if (localStorage.getItem('symbat-theme') === 'dark') root.classList.add('dark');
+    document.getElementById('themeToggle').addEventListener('click', () => { root.classList.toggle('dark'); localStorage.setItem('symbat-theme', root.classList.contains('dark') ? 'dark' : 'light'); });
+    document.getElementById('menuToggle').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+    document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
+    // Switch creative-lab panels without reloading the page.
+    document.querySelectorAll('.tab-btn').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active')); button.classList.add('active'); document.getElementById(button.dataset.tab).classList.add('active'); }));
+    // Reveal sections gently as they enter the viewport.
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('show'); observer.unobserve(entry.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
